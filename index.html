@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alishka — Fitness & Lifestyle Creator</title>
+<meta name="description" content="Explore Alishka’s fitness photography, gym looks and brand features. Based in Prayagraj, India.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;--paper:#fff9f3;--ink:#2e201d;--accent:#ae4127;--pad:max(6vw,(100vw - 1450px)/2)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;transition:.25s;cursor:pointer}button{background:none;font:inherit;border:0;padding:0}
+header,nav,.row,.controls,footer,.pill,.links{display:flex;align-items:center;gap:16px}
+header,footer,.row{justify-content:space-between}header,footer{padding:18px var(--pad)}
+header{border-bottom:1px solid #3018071a;position:relative;z-index:1}
+.logo{font:bold italic 33px Georgia;letter-spacing:-2px}span,nav a:hover,.links a:hover,footer a:hover{color:var(--accent)}
+nav{gap:3vw;font-weight:600;font-size:15px}
+.pill{border-radius:40px;padding:16px 25px;border:1px solid #bda69a;font-size:15px;font-weight:bold;justify-content:center}
+.primary,.pill:hover,button.circle:hover{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover{background:#852e19}
+.hero{min-height:clamp(570px,49vw,860px);display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;touch-action:pan-y}
+.pictures,.pictures img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pictures{left:auto;width:63%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#0002 10%,#000c 36%,black 51%)}
+.pictures img{opacity:0;transition:opacity .85s;object-position:50% 40%}.pictures .active{opacity:1}
+.copy{margin:55px var(--pad);width:41%}
+.label{display:flex;align-items:center;gap:14px;color:var(--accent);font-size:12px;letter-spacing:2.2px;text-transform:uppercase;font-weight:700}
+.label:before{content:"";width:42px;height:2px;background:currentColor}
+h1,h2{margin:0;letter-spacing:-.075em;line-height:1}
+h1{font-size:clamp(90px,10.8vw,176px);margin:24px 0}
+p{line-height:1.65;font-size:clamp(17px,1.4vw,22px);max-width:450px;color:#624e46;margin:0 0 30px}
+.links{flex-wrap:wrap}.social{margin-top:38px;font-size:14px;gap:12px}.social a{display:flex;align-items:center;gap:9px;font-weight:bold}.social small{font-size:14px;border-left:1px solid #c8b6ab;padding-left:13px}
+.controls{gap:10px}.hero .controls{position:absolute;bottom:6%;right:var(--pad);color:white;text-shadow:0 1px 5px #23120b}
+.circle{width:48px;height:48px;border:1px solid #cbb9ae;border-radius:50%;display:grid;place-items:center;font-size:24px}
+.hero .circle,dialog .circle{border-color:#fff9;background:#26161055;color:white;backdrop-filter:blur(8px)}
+output{font:bold 14px monospace;display:flex;align-items:center;gap:12px;margin-right:12px}
+output:before{content:"";width:60px;height:1px;background:currentColor;order:1}output b{order:2}
+section:not(.hero){padding:clamp(54px,6vw,100px) var(--pad)}
+h2{font-size:clamp(44px,5.7vw,100px);margin-top:16px}
+#work{background:#fffefd;overflow:hidden}.row{align-items:end;margin-bottom:36px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:1.4vw;margin-right:calc(-1 * var(--pad));padding-right:var(--pad)}
+.track button{flex:0 0 24%;scroll-snap-align:start;position:relative;overflow:hidden;border-radius:14px;aspect-ratio:3/4}
+.track img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}.track button:hover img{transform:scale(1.05)}
+.track button:after{content:'↗';position:absolute;right:13px;bottom:13px;background:#fff9f3ed;width:34px;line-height:34px;border-radius:50%}
+.brands{display:flex;flex-wrap:wrap;gap:12px}
+.brands div{flex:1 0 21%;align-content:center;background:#f6eae0;border-radius:12px;padding:36px 10px;text-align:center;font-size:clamp(21px,2vw,33px);font-weight:bold;letter-spacing:-.05em}
+.brands div:nth-child(3n+2){font-family:Georgia;font-style:italic}.brands div:nth-child(3n){font-weight:900;text-transform:uppercase;font-size:clamp(18px,1.7vw,27px)}
+#contact{background:#f6dfd1;text-align:center}#contact .label,#contact .links{justify-content:center}#contact .label:before{display:none}#contact h2{margin-bottom:34px}
+footer{font-size:14px}dialog{border:none;padding:0;color:white;background:transparent;width:100%;max-width:820px;overflow:visible}dialog::backdrop{background:#211614ed}dialog img{display:block;width:100%;height:75dvh;object-fit:contain}dialog .row{margin:15px 0;align-items:center}dialog .close{position:absolute;top:0;right:0}
+@media(max-width:880px){nav{display:none}.track button{flex-basis:39%}.copy{width:48%}.pill{padding:14px 18px}.pictures{width:58%}.hero{min-height:510px}.brands div{flex-basis:42%}}
+@media(max-width:700px){
+header{padding-block:13px}.logo{font-size:28px}.pill{font-size:14px;gap:9px;padding:13px 17px}.hero{display:block;padding-top:clamp(280px,87vw,435px)}.pictures{width:100%;height:clamp(345px,105vw,510px);mask-image:linear-gradient(black 53%,transparent 89%)}.pictures img{object-position:50% 38%}.copy{margin:0 var(--pad) 42px;width:auto}.hero .controls{top:18px;bottom:auto}.circle{width:40px;height:40px}.hero output{display:none}.label{font-size:10px;letter-spacing:1.65px}h1{font-size:23vw;margin:12px 0}p{margin-bottom:20px;font-size:16px}.social{margin-top:22px}.links{gap:10px}.track{gap:12px}.track button{flex-basis:76%}.row{margin-bottom:24px;gap:8px}h2{font-size:10vw}.controls{gap:6px}#brands .row{align-items:start;flex-direction:column;gap:22px}.brands div,.brands div:nth-child(3n){font-size:16px;padding:25px 4px}dialog .row{font-size:14px}dialog output:before{width:15px}footer{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<header id="home"><a class="logo" href="#home">Alishka<span>.</span></a><nav><a href="#home">Home</a><a href="#work">Photos</a><a href="#brands">Brands</a><a href="#contact">Contact</a></nav><a class="pill" href="#contact">Let’s work together <span>↗</span></a></header>
+<main>
+<section class="hero" aria-label="About Alishka">
+<div class="pictures"><img class="active" src="profile.jpg" alt="Alishka in white with sunflowers"><img src="lift.jpg" alt="Alishka training outdoors"><img src="studio-photo.jpg" alt="Black and white gym portrait"></div>
+<div class="copy"><div class="label">Fitness &amp; lifestyle creator</div>
+<h1>Alishka<span>.</span></h1>
+<p>I share my training, the outfits I lift in and life outside the gym with 7.7K followers on Instagram.</p>
+<div class="links"><a class="pill primary" href="#work">View photos ↓</a><a class="pill" href="#brands">Brand features ↗</a></div>
+<div class="links social"><a href="https://www.instagram.com/thealliishh/"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".6"/></svg>@thealliishh</a><small>Prayagraj, India</small></div></div>
+<div class="controls"><output>01<b>03</b></output><button class="circle" aria-label="Previous portrait">←</button><button class="circle" aria-label="Next portrait">→</button></div></section>
+<section id="work"><div class="row"><div><div class="label">Portfolio</div><h2>Photo diary<span>.</span></h2></div><div class="controls"><button class="circle" aria-label="Previous photos">←</button><button class="circle" aria-label="Next photos">→</button></div></div><div class="track" aria-label="Photo gallery"></div></section>
+<section id="brands"><div class="row"><div><div class="label">On Instagram</div><h2>Brand features<span>.</span></h2></div><a class="pill" href="https://www.instagram.com/stories/highlights/17945431979984213/">View highlight ↗</a></div>
+<div class="brands"></div></section>
+<section id="contact"><div class="label">Brand enquiries</div><h2>Let’s work together<span>.</span></h2>
+<div class="links"><a class="pill primary" href="mailto:aliishhflexin@gmail.com">aliishhflexin@gmail.com ↗</a><a class="pill" href="https://ig.me/m/thealliishh">Instagram DM ↗</a></div></section></main>
+<footer><a href="https://www.instagram.com/thealliishh/">© Alishka · @thealliishh</a><a href="#home">Back to top ↑</a></footer>
+<dialog aria-label="Full photo"><button class="circle close" aria-label="Close photo">×</button><img alt=""><div class="row"><output></output><a target="_blank" rel="noopener">Instagram ↗</a><div class="controls"><button class="circle" aria-label="Previous photo">←</button><button class="circle" aria-label="Next photo">→</button></div></div></dialog>
+<script>
+const $=s=>document.querySelector(s),track=$('.track'),modal=$('dialog'),pics=document.querySelectorAll('.pictures img')
+const brands=['RAAWR','Lazy Gains','Swaadly','BetterAlt','Bolt Nutrition','Sparkfusion','Sockscarving','GNC','End2End','Great Vibes','Suganda','Carbamide Forte','MYFITNESS','Beast Life']
+for(const name of brands){let item=document.createElement('div');item.textContent=name;$('.brands').append(item)}
+const groups=['aGlnaGxpZ2h0OjE3ODUyMDkyMzY1NTcxMzUz','aGlnaGxpZ2h0OjE3ODk2MjExNTQ3MzY4NjQw','aGlnaGxpZ2h0OjE4MDk0NzI0MjAzODI5Mzg4']
+const ids='3925813346154692979 3881402720003372933 4040310321093890263 4030220358560381822 4028830015621216659 3977176758293722599 3821278038865190131 3821273269597619190'.split(' ')
+const titles=['Locker room mirror portrait','Training under the studio lights','Burgundy top and cream joggers','Grey gym set with a pink layer','Black hoodie and wide-leg trousers','Monochrome portrait','Black and cream gym look','Mirror photo against pink']
+const photos=[['studio-photo','Gym mirror portrait','p/DaaeThvmv40/'],['lift','Outdoor training','p/DcGkeh9GkA-/?img_index=2'],['cake','Birthday cake and sunflowers','p/DgDFkZpGgw4/'],...ids.map((id,i)=>['story'+i,titles[i],'s/'+groups[[0,0,1,1,1,1,2,2][i]]+'?story_media_id='+id+'_77467263566'])]
+const order=[0,3,1,2,5,6,4,7,8,9,10].map(i=>photos[i])
+let current=0,portrait=0
+function show(i){
+ current=(i+order.length)%order.length
+ const [file,alt,url]=order[current]
+ $('dialog img').src=file+'.jpg';$('dialog img').alt=alt
+ $('dialog a').href='https://www.instagram.com/'+url
+ $('dialog output').innerHTML=String(current+1).padStart(2,'0')+'<b>11</b>'
+ if(!modal.open)modal.showModal()
+}
+order.forEach(([file,alt],i)=>{let button=document.createElement('button'),img=new Image();img.alt=alt;img.src=file+'.jpg';button.append(img);button.onclick=()=>show(i);track.append(button)})
+function hero(d){portrait=(portrait+d+3)%3;pics.forEach((img,i)=>{img.classList.toggle('active',portrait===i);img.setAttribute('aria-hidden',portrait!==i)});$('.hero output').innerHTML='0'+(portrait+1)+'<b>03</b>'}
+hero(0)
+function slide(d){const end=track.scrollWidth-track.clientWidth;track.scrollTo({left:d>0&&track.scrollLeft>=end-2?0:d<0&&track.scrollLeft<2?end:track.scrollLeft+d*track.children[1].getBoundingClientRect().x-d*track.children[0].getBoundingClientRect().x,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
+function wire(selector,fn){const el=$(selector);el.querySelectorAll('.controls button').forEach((button,i)=>button.onclick=()=>fn(i?1:-1))
+ el.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();fn(e.key==='ArrowLeft'?-1:1)}}
+ if(selector==='#work')return
+ let x,y;el.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};el.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>Math.max(45,Math.abs(e.changedTouches[0].clientY-y)))fn(dx<0?1:-1)}
+}
+wire('.hero',hero);wire('#work',slide);wire('dialog',d=>show(current+d));$('.close').onclick=()=>modal.close()
+</script></html>
+
