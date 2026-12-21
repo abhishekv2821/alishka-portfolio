@@ -37,12 +37,14 @@ h2{font-size:clamp(44px,5.7vw,100px);margin-top:16px}
 .track button{flex:0 0 24%;scroll-snap-align:start;position:relative;overflow:hidden;border-radius:14px;aspect-ratio:3/4}
 .track img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}.track button:hover img{transform:scale(1.05)}
 .track button:after{content:'↗';position:absolute;right:13px;bottom:13px;background:#fff9f3ed;width:34px;line-height:34px;border-radius:50%}
-.brands{display:flex;flex-wrap:wrap;gap:12px}
-.brands div{flex:1 0 21%;align-content:center;background:#f6eae0;border-radius:12px;padding:36px 10px;text-align:center;font-size:clamp(21px,2vw,33px);font-weight:bold;letter-spacing:-.05em}
+.brands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:880px){.brands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.brands div{overflow-wrap:anywhere;text-wrap:balance}
+.brands div{align-content:center;background:#f6eae0;border-radius:12px;padding:36px 10px;text-align:center;font-size:clamp(21px,2vw,33px);font-weight:bold;letter-spacing:-.05em}
 .brands div:nth-child(3n+2){font-family:Georgia;font-style:italic}.brands div:nth-child(3n){font-weight:900;text-transform:uppercase;font-size:clamp(18px,1.7vw,27px)}
 #contact{background:#f6dfd1;text-align:center}#contact .label,#contact .links{justify-content:center}#contact .label:before{display:none}#contact h2{margin-bottom:34px}
 footer{font-size:14px}dialog{border:none;padding:0;color:white;background:transparent;width:100%;max-width:820px;overflow:visible}dialog::backdrop{background:#211614ed}dialog img{display:block;width:100%;height:75dvh;object-fit:contain}dialog .row{margin:15px 0;align-items:center}dialog .close{position:absolute;top:0;right:0}
-@media(max-width:880px){nav{display:none}.track button{flex-basis:39%}.copy{width:48%}.pill{padding:14px 18px}.pictures{width:58%}.hero{min-height:510px}.brands div{flex-basis:42%}}
+@media(max-width:880px){nav{display:none}.track button{flex-basis:39%}.copy{width:48%}.pill{padding:14px 18px}.pictures{width:58%}.hero{min-height:510px}}
 @media(max-width:700px){
 header{padding-block:13px}.logo{font-size:28px}.pill{font-size:14px;gap:9px;padding:13px 17px}.hero{display:block;padding-top:clamp(280px,87vw,435px)}.pictures{width:100%;height:clamp(345px,105vw,510px);mask-image:linear-gradient(black 53%,transparent 89%)}.pictures img{object-position:50% 38%}.copy{margin:0 var(--pad) 42px;width:auto}.hero .controls{top:18px;bottom:auto}.circle{width:40px;height:40px}.hero output{display:none}.label{font-size:10px;letter-spacing:1.65px}h1{font-size:23vw;margin:12px 0}p{margin-bottom:20px;font-size:16px}.social{margin-top:22px}.links{gap:10px}.track{gap:12px}.track button{flex-basis:76%}.row{margin-bottom:24px;gap:8px}h2{font-size:10vw}.controls{gap:6px}#brands .row{align-items:start;flex-direction:column;gap:22px}.brands div,.brands div:nth-child(3n){font-size:16px;padding:25px 4px}dialog .row{font-size:14px}dialog output:before{width:15px}footer{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -66,7 +68,12 @@ header{padding-block:13px}.logo{font-size:28px}.pill{font-size:14px;gap:9px;padd
 <dialog aria-label="Full photo"><button class="circle close" aria-label="Close photo">×</button><img alt=""><div class="row"><output></output><a target="_blank" rel="noopener">Instagram ↗</a><div class="controls"><button class="circle" aria-label="Previous photo">←</button><button class="circle" aria-label="Next photo">→</button></div></div></dialog>
 <script>
 const $=s=>document.querySelector(s),track=$('.track'),modal=$('dialog'),pics=document.querySelectorAll('.pictures img')
-const brands=['RAAWR','Lazy Gains','Swaadly','BetterAlt','Bolt Nutrition','Sparkfusion','Sockscarving','GNC','End2End','Great Vibes','Suganda','Carbamide Forte','MYFITNESS','Beast Life']
+const brands=[
+  'Beastlife','MYFITNESS','Bearclaw Clothing','YoungX',
+  'GNC','BetterAlt','Socksscarving','RAAWR',
+  'Lazy Gains','Swaadly','Bolt Nutrition','Sparkfusion',
+  'End2End','Great Vibes','Suganda','Carbamide Forte'
+]
 for(const name of brands){let item=document.createElement('div');item.textContent=name;$('.brands').append(item)}
 const groups=['aGlnaGxpZ2h0OjE3ODUyMDkyMzY1NTcxMzUz','aGlnaGxpZ2h0OjE3ODk2MjExNTQ3MzY4NjQw','aGlnaGxpZ2h0OjE4MDk0NzI0MjAzODI5Mzg4']
 const ids='3925813346154692979 3881402720003372933 4040310321093890263 4030220358560381822 4028830015621216659 3977176758293722599 3821278038865190131 3821273269597619190'.split(' ')
