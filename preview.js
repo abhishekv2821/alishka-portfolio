@@ -30,9 +30,10 @@ if(!motion.matches){
     if(!entry.isIntersecting)return
     observer.disconnect()
     const start=performance.now(), values=document.querySelectorAll('.metrics strong')
+    const followers=parseFloat(values[0].textContent)
     function count(now){
       let t=1-Math.pow(1-Math.min(1,(now-start)/900),3)
-      values[0].textContent=(7.7*t).toFixed(1)+'K'
+      values[0].textContent=Number((followers*t).toFixed(1))+'K'
       values[1].textContent=Math.round(brands.length*t)
       if(t<1)requestAnimationFrame(count)
     }
