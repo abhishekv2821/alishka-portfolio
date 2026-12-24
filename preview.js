@@ -42,6 +42,28 @@ if(!motion.matches){
 }
 const form=$('form'), result=$('#result'), statusLine=$('#result strong'), manual=$('#result textarea')
 const delivery=$('#delivery'), send=form.querySelector('[value=email]')
+const choice=form.elements.namedItem('package'), budget=form.elements.namedItem('budget')
+let lastPrice=''
+function setPlan(){
+  const price=choice.selectedOptions[0].dataset.price
+  if(!budget.value || budget.value===lastPrice)budget.value=price
+  lastPrice=price
+  choice.dispatchEvent(new Event('input',{bubbles:true}))
+}
+choice.onchange=setPlan
+document.querySelectorAll('[data-plan]').forEach(link=>link.onclick=e=>{
+  if(send.disabled){e.preventDefault();return}
+  choice.value=link.dataset.plan
+  setPlan()
+  const details=form.elements.namedItem('details')
+  const ask='Please share recent Instagram reach, average views and audience demographics.'
+  if(link.hasAttribute('data-insights')&&!details.value)details.value=ask
+  else if(!link.hasAttribute('data-insights')&&details.value===ask)details.value=''
+  e.preventDefault()
+  location.hash='contact'
+  choice.focus({preventScroll:true})
+  form.scrollIntoView({block:'start'})
+})
 if(!formAccessKey){
   send.textContent='Prepare proposal'
   form.querySelector('small').textContent='Direct email delivery is awaiting setup. Prepare a copy for aliishhflexin@gmail.com or send it via Instagram.'
@@ -62,7 +84,7 @@ form.onsubmit=async e=>{
   }
   const data=new FormData(form), get=key=>data.get(key).trim()
   const subject='Collaboration enquiry from '+get('brand')
-  const brief=['Hi Alishka!', '',subject,'Name: '+get('person'),'Email: '+get('email'),'Budget: ₹'+get('budget'),'','Campaign details',get('details')].join('\r\n')
+  const brief=['Hi Alishka!', '',subject,'Name: '+get('person'),'Email: '+get('email'),'Package: '+get('package'),'Budget: ₹'+get('budget'),'','Campaign details',get('details')].join('\r\n')
   result.hidden=true
   delivery.textContent=''
   if(e.submitter?.value!=='dm'){
@@ -73,7 +95,7 @@ form.onsubmit=async e=>{
       result.hidden=false
       return
     }
-    const controls=[...form.querySelectorAll('input,textarea,button')]
+    const controls=[...form.querySelectorAll('input,textarea,button,select')]
     controls.forEach(el=>el.disabled=true)
     send.textContent='Sending…'
     delivery.textContent='Submitting your proposal…'
@@ -87,7 +109,7 @@ form.onsubmit=async e=>{
         body:new URLSearchParams({
           access_key:formAccessKey,subject,
           name:get('person'),brand:get('brand'),email:get('email'),
-          budget:'₹'+get('budget'),message:get('details')
+          package:get('package'),budget:'₹'+get('budget'),message:get('details')
         })
       })
       const reply=await response.json()
@@ -96,6 +118,7 @@ form.onsubmit=async e=>{
       form.reset()
     }catch{
       delivery.textContent='We couldn’t confirm submission. Your details are still here. You can copy the proposal below or use Instagram.'
+      statusLine.textContent='Copy your proposal below.'
       manual.value=brief
       result.hidden=false
     }finally{
@@ -119,3 +142,41 @@ form.onsubmit=async e=>{
     manual.select()
   }
 }
+
+const reader=document.createElement('dialog')
+reader.id='pdf-reader'
+reader.setAttribute('aria-labelledby','pdf-title')
+reader.innerHTML=`
+  <div class="reader-bar">
+    <h3 id="pdf-title"></h3>
+    <a target="_blank" rel="noopener">Open PDF ↗</a>
+    <button aria-label="Close preview" autofocus>×</button>
+  </div>
+  <div class="reader-pages" tabindex="0" role="region" aria-label="Document pages"></div>`
+document.body.append(reader)
+const pages=reader.querySelector('.reader-pages')
+reader.querySelector('button').onclick=()=>reader.close()
+reader.onclick=e=>{if(e.target===reader)reader.close()}
+reader.onclose=()=>pages.replaceChildren()
+document.querySelectorAll('a[href$=".pdf"]').forEach(link=>{
+  link.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return
+    // Preserve the browser's native download. View-only links just show the preview.
+    if(!link.hasAttribute('download'))e.preventDefault()
+    const stem=link.getAttribute('href').slice(0,-4)
+    const kit=stem==='Alishka-Media-Kit'
+    const title=kit?'Media kit':'Rate card'
+    const labels=kit?['Introduction','Instagram audience','Brand features','Partnerships']:['Packages','Individual services and add-ons']
+    reader.querySelector('h3').textContent=title
+    reader.querySelector('a').href=link.href
+    pages.replaceChildren(...labels.map((label,i)=>{
+      const img=new Image()
+      img.alt=label+' · page '+(i+1)+' of '+labels.length
+      img.src=stem+'-'+(i+1)+'.webp'
+      img.onerror=()=>{img.replaceWith(document.createTextNode('Preview unavailable. Use Open PDF above.'))}
+      return img
+    }))
+    reader.showModal()
+    pages.scrollTop=0
+  })
+})

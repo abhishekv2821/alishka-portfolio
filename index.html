@@ -49,7 +49,7 @@ footer{font-size:14px}dialog{border:none;padding:0;color:white;background:transp
 header{padding-block:13px}.logo{font-size:28px}.pill{font-size:14px;gap:9px;padding:13px 17px}.hero{display:block;padding-top:clamp(280px,87vw,435px)}.pictures{width:100%;height:clamp(345px,105vw,510px);mask-image:linear-gradient(black 53%,transparent 89%)}.pictures img{object-position:50% 38%}.copy{margin:0 var(--pad) 42px;width:auto}.hero .controls{top:18px;bottom:auto}.circle{width:40px;height:40px}.hero output{display:none}.label{font-size:10px;letter-spacing:1.65px}h1{font-size:23vw;margin:12px 0}p{margin-bottom:20px;font-size:16px}.social{margin-top:22px}.links{gap:10px}.track{gap:12px}.track button{flex-basis:76%}.row{margin-bottom:24px;gap:8px}h2{font-size:10vw}.controls{gap:6px}#brands .row{align-items:start;flex-direction:column;gap:22px}.brands div,.brands div:nth-child(3n){font-size:16px;padding:25px 4px}dialog .row{font-size:14px}dialog output:before{width:15px}footer{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style><link rel="stylesheet" href="preview.css"><link rel="icon" href="profile.jpg">
-<header><a class="logo" href="#home">Alishka<span>.</span></a><nav id="menu"><a href="#home">Home</a><a href="#work">Photos</a><a href="#brands">Brands</a><a href="#contact">Enquire</a></nav><a class="pill" href="#contact">Let’s work together <span>↗</span></a><button id="toggle" aria-controls="menu" aria-expanded="false">Menu</button></header>
+<header><a class="logo" href="#home">Alishka<span>.</span></a><nav id="menu"><a href="#home">Home</a><a href="#work">Photos</a><a href="#brands">Brands</a><a href="#packages">Packages</a><a href="#contact">Enquire</a></nav><a class="pill" href="#contact">Let’s work together <span>↗</span></a><button id="toggle" aria-controls="menu" aria-expanded="false">Menu</button></header>
 <main id="home">
 <section class="hero" aria-label="About Alishka">
 <div class="pictures"><img class="active" src="profile.jpg" alt="Alishka in white with sunflowers"><img src="lift.jpg" alt="Alishka training outdoors"><img src="studio-photo.jpg" alt="Black and white gym portrait"></div>
@@ -59,7 +59,7 @@ header{padding-block:13px}.logo{font-size:28px}.pill{font-size:14px;gap:9px;padd
 <div class="links"><a class="pill primary" href="#work">View photos ↓</a><a class="pill" href="Alishka-Media-Kit.pdf" download>Media kit ↓</a></div>
 <div class="links social"><a href="https://www.instagram.com/thealliishh/"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".6"/></svg>@thealliishh</a><small>Prayagraj, India</small></div></div>
 <div class="controls"><output>01<b>03</b></output><button class="circle" aria-label="Previous portrait">←</button><button class="circle" aria-label="Next portrait">→</button></div></section>
-<div class="metrics"><div><strong>7.7K</strong>Instagram followers</div><div><strong>16</strong>Brands featured</div><a href="Alishka-Media-Kit.pdf" target="_blank" rel="noopener">View media kit ↗</a></div>
+<div class="metrics" id="audience" role="region" aria-label="Instagram audience"><a href="#contact" data-plan="Custom campaign" data-insights>Request audience insights ↘</a><div><strong>7.7K</strong>Instagram followers</div><div><strong>16</strong>Brands featured</div><a href="Alishka-Media-Kit.pdf" target="_blank" rel="noopener">View media kit ↗</a></div>
 <section id="work"><div class="row"><div><div class="label">Portfolio</div><h2>Photo diary<span>.</span></h2></div><div class="controls"><button id="play" class="circle" aria-label="Pause slideshow">Ⅱ</button><button class="circle" aria-label="Previous photos">←</button><button class="circle" aria-label="Next photos">→</button></div></div><div class="track" aria-label="Photo gallery"></div></section>
 <section id="brands"><div class="row"><div><div class="label">On Instagram</div><h2>Brand features<span>.</span></h2></div><a class="pill" href="https://www.instagram.com/stories/highlights/17945431979984213/">View highlight ↗</a></div>
 <div class="brands"></div></section>
@@ -71,6 +71,13 @@ header{padding-block:13px}.logo{font-size:28px}.pill{font-size:14px;gap:9px;padd
 <h3>Ways to work together</h3>
 <ul><li>Activewear styling and gym photography</li><li>Sponsored Instagram posts and stories</li><li>Product photography and PR features</li></ul>
 <a class="pill primary" href="#contact">Share a campaign ↘</a></div></section>
+<section id="packages">
+<div class="row"><div><div class="label">Collaborations</div><h2>Packages<span>.</span></h2></div><a class="pill" href="Alishka-Rate-Card.pdf" download>Download rate card ↓</a></div>
+<div class="plans"><article><div class="eyeline">01 &nbsp; / &nbsp; Photo feature</div><h3>Essential</h3><div class="cost">From <b>₹2,499</b></div><ul><li>One feed photo</li><li>Two Story frames</li><li>Brand tag and photo editing</li></ul><a class="pill " href="#contact" data-plan="Essential">Enquire about Essential ↘</a></article><article><div class="eyeline">02 &nbsp; / &nbsp; Reel campaign</div><h3>Signature</h3><div class="cost">From <b>₹4,999</b></div><ul><li>One sponsored Reel</li><li>Three Story frames</li><li>Script, editing and performance insights</li></ul><a class="pill primary" href="#contact" data-plan="Signature">Enquire about Signature ↘</a></article><article><div class="eyeline">03 &nbsp; / &nbsp; Product launch</div><h3>Premium</h3><div class="cost">From <b>₹9,999</b></div><ul><li>Two Reels and five Story frames</li><li>One carousel with product photos</li><li>Creative direction and performance insights</li></ul><a class="pill " href="#contact" data-plan="Premium">Enquire about Premium ↘</a></article></div>
+<div class="bespoke"><div><h3>Need content for your own channels?</h3><p>From ₹2,500 for a filmed and edited product video. Posting on my Instagram is separate.</p></div><a class="pill" href="#contact" data-plan="Content creation only">Book creation only ↘</a></div>
+<details><summary>What’s included in the quote?</summary><p>Share your dates, deliverables and where you’ll use the content. I’ll confirm the fee before booking. Paid ads, exclusivity, raw footage, extra revisions and travel are quoted separately.</p></details>
+<a class="kit" href="#contact" data-plan="Custom campaign">Build a custom campaign ↘</a>
+</section>
 <section id="contact"><h2>Let’s Create <span>Together</span></h2>
 <p>Planning a collaboration, sponsored post or PR package? Send me a brief or get in touch directly.</p>
 <div class="cards">
@@ -80,6 +87,7 @@ header{padding-block:13px}.logo{font-size:28px}.pill{font-size:14px;gap:9px;padd
 <div><i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><div>Location<strong>Prayagraj, India</strong></div></div>
 <a class="kit" href="Alishka-Media-Kit.pdf" download>Download media kit ↓</a></aside>
 <form method="post"><input hidden tabindex="-1" autocomplete="off" name="_honey">
+<label class="wide">Collaboration type<select name="package"><option value="Custom campaign" data-price="">Custom campaign</option><option value="Essential" data-price="2499">Essential · from ₹2,499</option><option value="Signature" data-price="4999">Signature · from ₹4,999</option><option value="Premium" data-price="9999">Premium · from ₹9,999</option><option value="Content creation only" data-price="2500">Content creation only · from ₹2,500</option></select></label>
 <label>Your name<input name="person" required maxlength="60" autocomplete="name"></label>
 <label>Brand / company<input name="brand" required maxlength="70" autocomplete="organization"></label>
 <label>Email address<input name="email" type="email" required maxlength="100" autocomplete="email"></label>
