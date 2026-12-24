@@ -48,22 +48,48 @@ footer{font-size:14px}dialog{border:none;padding:0;color:white;background:transp
 @media(max-width:700px){
 header{padding-block:13px}.logo{font-size:28px}.pill{font-size:14px;gap:9px;padding:13px 17px}.hero{display:block;padding-top:clamp(280px,87vw,435px)}.pictures{width:100%;height:clamp(345px,105vw,510px);mask-image:linear-gradient(black 53%,transparent 89%)}.pictures img{object-position:50% 38%}.copy{margin:0 var(--pad) 42px;width:auto}.hero .controls{top:18px;bottom:auto}.circle{width:40px;height:40px}.hero output{display:none}.label{font-size:10px;letter-spacing:1.65px}h1{font-size:23vw;margin:12px 0}p{margin-bottom:20px;font-size:16px}.social{margin-top:22px}.links{gap:10px}.track{gap:12px}.track button{flex-basis:76%}.row{margin-bottom:24px;gap:8px}h2{font-size:10vw}.controls{gap:6px}#brands .row{align-items:start;flex-direction:column;gap:22px}.brands div,.brands div:nth-child(3n){font-size:16px;padding:25px 4px}dialog .row{font-size:14px}dialog output:before{width:15px}footer{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
-<header id="home"><a class="logo" href="#home">Alishka<span>.</span></a><nav><a href="#home">Home</a><a href="#work">Photos</a><a href="#brands">Brands</a><a href="#contact">Contact</a></nav><a class="pill" href="#contact">Let’s work together <span>↗</span></a></header>
-<main>
+</style><link rel="stylesheet" href="preview.css"><link rel="icon" href="profile.jpg">
+<header><a class="logo" href="#home">Alishka<span>.</span></a><nav id="menu"><a href="#home">Home</a><a href="#work">Photos</a><a href="#brands">Brands</a><a href="#contact">Enquire</a></nav><a class="pill" href="#contact">Let’s work together <span>↗</span></a><button id="toggle" aria-controls="menu" aria-expanded="false">Menu</button></header>
+<main id="home">
 <section class="hero" aria-label="About Alishka">
 <div class="pictures"><img class="active" src="profile.jpg" alt="Alishka in white with sunflowers"><img src="lift.jpg" alt="Alishka training outdoors"><img src="studio-photo.jpg" alt="Black and white gym portrait"></div>
 <div class="copy"><div class="label">Fitness &amp; lifestyle creator</div>
 <h1>Alishka<span>.</span></h1>
-<p>I share my training, the outfits I lift in and life outside the gym with 7.7K followers on Instagram.</p>
-<div class="links"><a class="pill primary" href="#work">View photos ↓</a><a class="pill" href="#brands">Brand features ↗</a></div>
+<p>I share my training, the outfits I lift in and life outside the gym on Instagram.</p>
+<div class="links"><a class="pill primary" href="#work">View photos ↓</a><a class="pill" href="Alishka-Media-Kit.pdf" download>Media kit ↓</a></div>
 <div class="links social"><a href="https://www.instagram.com/thealliishh/"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".6"/></svg>@thealliishh</a><small>Prayagraj, India</small></div></div>
 <div class="controls"><output>01<b>03</b></output><button class="circle" aria-label="Previous portrait">←</button><button class="circle" aria-label="Next portrait">→</button></div></section>
-<section id="work"><div class="row"><div><div class="label">Portfolio</div><h2>Photo diary<span>.</span></h2></div><div class="controls"><button class="circle" aria-label="Previous photos">←</button><button class="circle" aria-label="Next photos">→</button></div></div><div class="track" aria-label="Photo gallery"></div></section>
+<div class="metrics"><div><strong>7.7K</strong>Instagram followers</div><div><strong>16</strong>Brands featured</div><a href="Alishka-Media-Kit.pdf" target="_blank" rel="noopener">View media kit ↗</a></div>
+<section id="work"><div class="row"><div><div class="label">Portfolio</div><h2>Photo diary<span>.</span></h2></div><div class="controls"><button id="play" class="circle" aria-label="Pause slideshow">Ⅱ</button><button class="circle" aria-label="Previous photos">←</button><button class="circle" aria-label="Next photos">→</button></div></div><div class="track" aria-label="Photo gallery"></div></section>
 <section id="brands"><div class="row"><div><div class="label">On Instagram</div><h2>Brand features<span>.</span></h2></div><a class="pill" href="https://www.instagram.com/stories/highlights/17945431979984213/">View highlight ↗</a></div>
 <div class="brands"></div></section>
-<section id="contact"><div class="label">Brand enquiries</div><h2>Let’s work together<span>.</span></h2>
-<div class="links"><a class="pill primary" href="mailto:aliishhflexin@gmail.com">aliishhflexin@gmail.com ↗</a><a class="pill" href="https://ig.me/m/thealliishh">Instagram DM ↗</a></div></section></main>
+
+<section id="about">
+<img loading="lazy" src="lift.jpg" alt="Alishka lifting outdoors">
+<div><div class="label">About me</div><h2>Beyond the gym<span>.</span></h2>
+<p>I’m Alishka, a fitness and lifestyle creator based in Prayagraj. My photo diary moves between lifting sessions, mirror shots and quieter moments with friends and flowers.</p>
+<h3>Ways to work together</h3>
+<ul><li>Activewear styling and gym photography</li><li>Sponsored Instagram posts and stories</li><li>Product photography and PR features</li></ul>
+<a class="pill primary" href="#contact">Share a campaign ↘</a></div></section>
+<section id="contact"><h2>Let’s Create <span>Together</span></h2>
+<p>Planning a collaboration, sponsored post or PR package? Send me a brief or get in touch directly.</p>
+<div class="cards">
+<aside><h3>Direct Connect</h3>
+<a href="https://ig.me/m/thealliishh" target="_blank" rel="noopener"><i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".6"/></svg></i><div>Instagram DM<strong>@thealliishh</strong></div></a>
+<a href="mailto:aliishhflexin@gmail.com"><i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 6l10 7 10-7"/></svg></i><div>Business enquiries<strong>aliishhflexin@gmail.com</strong></div></a>
+<div><i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><div>Location<strong>Prayagraj, India</strong></div></div>
+<a class="kit" href="Alishka-Media-Kit.pdf" download>Download media kit ↓</a></aside>
+<form method="post"><input hidden tabindex="-1" autocomplete="off" name="_honey">
+<label>Your name<input name="person" required maxlength="60" autocomplete="name"></label>
+<label>Brand / company<input name="brand" required maxlength="70" autocomplete="organization"></label>
+<label>Email address<input name="email" type="email" required maxlength="100" autocomplete="email"></label>
+<label>Estimated budget (₹)<input name="budget" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="Enter amount in ₹"></label>
+<label class="wide">Campaign details / goals<textarea name="details" required maxlength="550" placeholder="Tell me about your product, the content you need and your timeline."></textarea></label>
+<button class="pill primary" value="email">Send proposal ↗</button><button class="pill" value="dm">Copy &amp; open Instagram ↗</button>
+<small class="wide">Send your details to Alishka by email via Web3Forms, or copy your proposal and paste it into Instagram.</small>
+<strong class="wide" role="status" id="delivery"></strong>
+<div class="wide" id="result" hidden><strong role="status"></strong><label>Proposal to copy<textarea readonly></textarea></label><a href="https://ig.me/m/thealliishh" target="_blank" rel="noopener">Open Instagram ↗</a></div>
+</form></div></section></main>
 <footer><a href="https://www.instagram.com/thealliishh/">© Alishka · @thealliishh</a><a href="#home">Back to top ↑</a></footer>
 <dialog aria-label="Full photo"><button class="circle close" aria-label="Close photo">×</button><img alt=""><div class="row"><output></output><a target="_blank" rel="noopener">Instagram ↗</a><div class="controls"><button class="circle" aria-label="Previous photo">←</button><button class="circle" aria-label="Next photo">→</button></div></div></dialog>
 <script>
@@ -93,11 +119,11 @@ order.forEach(([file,alt],i)=>{let button=document.createElement('button'),img=n
 function hero(d){portrait=(portrait+d+3)%3;pics.forEach((img,i)=>{img.classList.toggle('active',portrait===i);img.setAttribute('aria-hidden',portrait!==i)});$('.hero output').innerHTML='0'+(portrait+1)+'<b>03</b>'}
 hero(0)
 function slide(d){const end=track.scrollWidth-track.clientWidth;track.scrollTo({left:d>0&&track.scrollLeft>=end-2?0:d<0&&track.scrollLeft<2?end:track.scrollLeft+d*track.children[1].getBoundingClientRect().x-d*track.children[0].getBoundingClientRect().x,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
-function wire(selector,fn){const el=$(selector);el.querySelectorAll('.controls button').forEach((button,i)=>button.onclick=()=>fn(i?1:-1))
+function wire(selector,fn){const el=$(selector);el.querySelectorAll('.controls button:not(#play)').forEach((button,i)=>button.onclick=()=>fn(i?1:-1))
  el.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();fn(e.key==='ArrowLeft'?-1:1)}}
  if(selector==='#work')return
  let x,y;el.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};el.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>Math.max(45,Math.abs(e.changedTouches[0].clientY-y)))fn(dx<0?1:-1)}
 }
 wire('.hero',hero);wire('#work',slide);wire('dialog',d=>show(current+d));$('.close').onclick=()=>modal.close()
-</script></html>
+</script><script src="preview.js"></script></html>
 
